@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+<meta name="apple-mobile-web-app-title" content="Safety Plan"/>
+<meta name="theme-color" content="#F5F0E8"/>
+<title>Mon Safety Plan</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#F5F0E8;color:#2C2C2C;font-family:Georgia,serif;-webkit-text-size-adjust:100%}
+body{min-height:100vh;overscroll-behavior:none}
+.screen{display:none;position:fixed;inset:0;background:#F5F0E8;z-index:100;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.screen.on{display:block}
+.cscreen{display:none;position:fixed;inset:0;background:#F5F0E8;z-index:100;flex-direction:column;justify-content:center;align-items:center;padding:32px 24px;text-align:center}
+.cscreen.on{display:flex}
+.wlc-title{font-size:24px;font-weight:700;margin-bottom:10px;line-height:1.3}
+.wlc-sub{font-size:14px;color:#777;line-height:1.7;margin-bottom:28px;max-width:340px}
+.wlc-card{background:rgba(255,255,255,.8);border:1px solid rgba(0,0,0,.08);border-radius:20px;padding:24px;width:100%;max-width:380px;margin-bottom:16px}
+.wlc-lbl{font-size:11px;letter-spacing:1.5px;color:#888;text-transform:uppercase;margin-bottom:10px}
+.wlc-note{font-size:11px;color:#888;margin-top:14px;line-height:1.6;max-width:320px}
+.bp{width:100%;max-width:380px;padding:15px;background:linear-gradient(135deg,#85B4E8,#7ECBA1);border:none;border-radius:16px;color:#0D0D0F;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;margin-bottom:10px}
+.bs{width:100%;max-width:380px;padding:15px;background:rgba(0,0,0,.05);border:1px solid rgba(0,0,0,.12);border-radius:16px;color:#444;font-size:15px;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;margin-bottom:10px}
+.bc{width:100%;max-width:380px;padding:15px;background:linear-gradient(135deg,#FF8FAB,#C77DFF);border:none;border-radius:16px;color:#fff;font-size:16px;font-weight:700;cursor:pointer;font-family:inherit;-webkit-tap-highlight-color:transparent;margin-bottom:10px;box-shadow:0 4px 20px rgba(255,143,171,.3)}
+#name-inp{width:100%;background:rgba(0,0,0,.06);border:1px solid rgba(0,0,0,.12);border-radius:12px;padding:13px 16px;color:#2C2C2C;font-size:17px;font-family:inherit;outline:none;text-align:center;-webkit-appearance:none}
+#name-inp::placeholder{color:#888}
+#name-inp:focus{border-color:#85B4E8}
+.cv-wrap{max-width:480px;margin:0 auto;padding:28px 20px 60px}
+.cv-hero{background:linear-gradient(135deg,rgba(255,143,171,.13),rgba(199,125,255,.13));border:1px solid rgba(255,143,171,.4);border-radius:20px;padding:24px;margin-bottom:22px;text-align:center}
+.cv-hero .big{font-size:40px;margin-bottom:10px}
+.cv-hero h2{font-size:20px;font-weight:700;color:#2C2C2C;margin-bottom:8px}
+.cv-hero p{font-size:14px;color:#555;line-height:1.7}
+.cv-sec{margin-bottom:20px}
+.cv-sec-h{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-bottom:10px}
+.cv-item{padding:10px 14px;border-radius:10px;color:#333;font-size:14px;margin-bottom:6px;line-height:1.5}
+.cv-pro{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-radius:10px;margin-bottom:6px}
+.cv-pro span{color:#444;font-size:14px;flex:1;padding-right:12px}
+.cv-pro a{font-weight:700;font-size:16px;text-decoration:none;white-space:nowrap}
+.btn-back{width:100%;margin-top:10px;padding:14px;background:rgba(0,0,0,.05);border:1px solid rgba(0,0,0,.1);border-radius:14px;color:#888;font-size:14px;cursor:pointer;font-family:inherit}
+#hdr{padding:24px 20px 14px;border-bottom:1px solid rgba(0,0,0,.08);position:sticky;top:0;background:#F5F0E8;z-index:10}
+.hdr-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;max-width:480px;margin-left:auto;margin-right:auto}
+.hdr-lbl{font-size:10px;letter-spacing:2px;color:#888;text-transform:uppercase;margin-bottom:3px}
+.hdr-title{font-size:17px;font-weight:600}
+#cris-btn{background:linear-gradient(135deg,#FF8FAB,#C77DFF);border:none;border-radius:20px;padding:8px 16px;color:#fff;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;box-shadow:0 4px 15px rgba(255,143,171,.3);white-space:nowrap}
+.prog-wrap{height:3px;background:rgba(0,0,0,.06);border-radius:2px;overflow:hidden;max-width:480px;margin:0 auto}
+#prog-bar{height:100%;border-radius:2px;transition:width .4s ease,background .4s ease}
+#prog-lbl{font-size:10px;color:#888;margin-top:4px;text-align:right;max-width:480px;margin-left:auto;margin-right:auto}
+#pills-wrap{overflow-x:auto;padding:12px 20px 0;scrollbar-width:none}
+#pills-wrap::-webkit-scrollbar{display:none}
+#pills{display:flex;gap:8px;width:max-content}
+.pill{background:rgba(0,0,0,.04);border:1px solid transparent;border-radius:20px;padding:5px 12px;color:#888;font-size:12px;cursor:pointer;white-space:nowrap;font-family:inherit;transition:all .2s}
+#content{max-width:480px;margin:20px auto 0;padding:0 20px 100px}
+.card{background:rgba(255,255,255,.7);border:1px solid rgba(0,0,0,.08);border-radius:20px;padding:20px;margin-bottom:14px}
+.card-sub{font-size:13px;color:#888;margin-bottom:6px;line-height:1.6}
+.card-tip{font-size:12px;color:#888;margin-bottom:16px;line-height:1.55;font-style:italic;padding:8px 12px;background:rgba(0,0,0,.03);border-left:2px solid rgba(0,0,0,.1);border-radius:0 8px 8px 0}
+.input-row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+input[type=text]{flex:1;background:#fff;border:1px solid #ddd;border-radius:10px;padding:11px 14px;color:#2a6db5;font-size:15px;font-family:inherit;outline:none;transition:border-color .2s;-webkit-appearance:none;width:100%}
+input[type=text]::placeholder{color:#aab}
+.rm-btn{background:none;border:none;color:#888;font-size:20px;cursor:pointer;padding:0 4px;line-height:1;flex-shrink:0;font-family:inherit}
+.add-btn{background:none;border:1px dashed rgba(0,0,0,.15);border-radius:10px;color:#888;padding:9px 14px;cursor:pointer;font-size:13px;text-align:left;font-family:inherit;width:100%;margin-top:8px}
+.pro-row{display:flex;gap:8px;margin-bottom:8px}
+.pro-name{flex:2}
+.pro-val{flex:1}
+.media-row{display:flex;gap:10px;margin-top:18px;border-top:1px solid rgba(255,255,255,.06);padding-top:16px}
+.media-col{flex:1}
+.media-lbl{font-size:11px;color:#888;margin-bottom:6px;text-align:center}
+.media-box{min-height:70px;background:rgba(0,0,0,.04);border:1px dashed rgba(0,0,0,.15);border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:hidden;padding:8px}
+.media-box span{color:#888;font-size:12px;text-align:center;line-height:1.4}
+.photo-img{width:100%;max-height:120px;object-fit:cover;border-radius:10px;display:block}
+.music-inp{width:100%;background:#fff;border:1px solid #ddd;border-radius:10px;padding:9px 12px;color:#2a6db5;font-size:14px;font-family:inherit;outline:none;-webkit-appearance:none}
+#nav{display:flex;gap:10px}
+.nav-btn{flex:1;padding:14px;border-radius:14px;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit;border:none}
+#btn-prev{background:rgba(0,0,0,.05);border:1px solid rgba(0,0,0,.1)!important;color:#666;flex:.8}
+#btn-next{flex:2;color:#0D0D0F}
+#cris-remind{margin-top:18px;padding:14px 16px;background:rgba(255,143,171,.06);border:1px solid rgba(255,143,171,.15);border-radius:14px;text-align:center}
+#cris-remind .lbl{font-size:11px;color:rgba(255,143,171,.6);margin-bottom:4px}
+#cris-remind a{color:#FF8FAB;font-weight:700;font-size:19px;text-decoration:none}
+#cris-remind .sub{font-size:11px;color:#888;margin-top:3px}
+#complete{display:none;max-width:480px;margin:40px auto 0;padding:0 20px 80px;text-align:center}
+#complete.on{display:block}
+.cmp-card{background:linear-gradient(135deg,rgba(126,203,161,.1),rgba(133,180,232,.1));border:1px solid rgba(126,203,161,.3);border-radius:24px;padding:32px 24px;margin-bottom:20px}
+.cmp-title{font-size:22px;font-weight:700;margin-bottom:10px}
+.cmp-sub{font-size:14px;color:#777;line-height:1.7}
+</style>
+</head>
+<body>
+
+<div id="sc-welcome" class="cscreen on">
+  <div class="wlc-title">Bienvenue sur<br>ton Safety Plan</div>
+  <div class="wlc-sub">Ce plan t&#39;appartient. Il est l&#224; pour toi dans les moments difficiles.</div>
+  <div class="wlc-card">
+    <div class="wlc-lbl">Comment tu t&#39;appelles ?</div>
+    <input id="name-inp" type="text" placeholder="Ton pr&#233;nom" autocomplete="given-name"/>
+  </div>
+  <button class="bp" onclick="startApp()">Commencer mon plan &#8594;</button>
+  <div class="wlc-note">Tes r&#233;ponses sont sauvegard&#233;es uniquement sur cet appareil.</div>
+</div>
+
+<div id="sc-home" class="cscreen">
+  <div style="font-size:10px;letter-spacing:2px;color:#888;text-transform:uppercase;margin-bottom:12px">Mon Safety Plan</div>
+  <div class="wlc-title" id="home-title">Bonjour</div>
+  <div class="wlc-sub">Ton plan est sauvegard&#233; et pr&#234;t &#224; &#234;tre utilis&#233;.</div>
+  <button class="bc" onclick="showS('sc-crisis');buildCrisis()">&#128682; Acc&#233;der &#224; mon plan de crise</button>
+  <button class="bs" onclick="showS('sc-main');render()">&#9998; Modifier mon plan</button>
+</div>
+
+<div id="sc-crisis" class="screen">
+  <div class="cv-wrap">
+    <div class="cv-hero">
+      <div class="big">&#129306;</div>
+      <h2 id="cv-title">Tu traverses quelque chose de difficile</h2>
+      <p>Ce que tu ressens est r&#233;el.<br>Tu as d&#233;j&#224; surv&#233;cu &#224; des moments difficiles.<br><strong style="color:#2C2C2C">Suis ce plan, une &#233;tape &#224; la fois.</strong></p>
+    </div>
+    <div id="cv-body"></div>
+    <button class="btn-back" onclick="goHome()">&#8592; Retour</button>
+  </div>
+</div>
+
+<div id="sc-main" class="screen">
+  <div id="hdr">
+    <div class="hdr-row">
+      <div>
+        <div class="hdr-lbl">Mon Safety Plan</div>
+        <div class="hdr-title" id="step-title"></div>
+      </div>
+      <button id="cris-btn" onclick="showS('sc-crisis');buildCrisis()">&#128682; Crise</button>
+    </div>
+    <div class="prog-wrap"><div id="prog-bar"></div></div>
+    <div id="prog-lbl"></div>
+  </div>
+  <div id="pills-wrap"><div id="pills"></div></div>
+  <div id="content">
+    <div class="card">
+      <div class="card-sub" id="step-sub"></div>
+      <div class="card-tip" id="step-tip"></div>
+      <div id="step-inputs"></div>
+    </div>
+    <div id="nav">
+      <button class="nav-btn" id="btn-prev" onclick="prevStep()">&#8592; Pr&#233;c&#233;dent</button>
+      <button class="nav-btn" id="btn-next" onclick="nextStep()"></button>
+    </div>
+    <div id="cris-remind">
+      <div class="lbl">En cas de crise imm&#233;diate</div>
+      <a href="tel:3114">&#128222; 3114</a>
+      <div class="sub">Num&#233;ro national pr&#233;vention suicide - 24h/24, gratuit</div>
+    </div>
+  </div>
+  <div id="complete">
+    <div class="cmp-card">
+      <div style="font-size:48px;margin-bottom:16px">&#127881;</div>
+      <div class="cmp-title">Plan compl&#233;t&#233; <span style="color:#7ECBA1" id="cmp-name"></span>!</div>
+      <div class="cmp-sub">Ton safety plan est sauvegard&#233;.<br>Tu peux le consulter et le modifier &#224; tout moment.</div>
+    </div>
+    <button class="bc" style="display:block;width:100%" onclick="showS('sc-crisis');buildCrisis()">&#128682; Acc&#233;der &#224; mon plan de crise</button>
+    <button class="bs" style="display:block;width:100%" onclick="cur=0;document.getElementById('complete').classList.remove('on');document.getElementById('content').style.display='block';render()">&#9998; Revoir mon plan</button>
+  </div>
+</div>
+
+<script>
+var STEPS = [
+  {id:"warning_signs",emoji:"\u26A1",title:"Signes d\u2019avertissement",sub:"Quels signes indiquent qu\u2019une crise se pr\u00e9pare ?",tip:"Pense aux changements dans tes pens\u00e9es, tes \u00e9motions, ton corps ou ton comportement.",ph:"Ex: je m\u2019isole, je ne dors plus, les pens\u00e9es s\u2019acc\u00e9l\u00e8rent\u2026",color:"#E8A87C",type:"multi"},
+  {id:"coping_self",emoji:"\uD83C\uDF3F",title:"Mes strat\u00e9gies",sub:"Ce que je peux faire seul(e) pour traverser la crise",tip:"Activit\u00e9s ou techniques qui t\u2019ont d\u00e9j\u00e0 aid\u00e9(e) \u00e0 r\u00e9duire la d\u00e9tresse.",ph:"Ex: marcher 10 min, musique, respiration lente\u2026",color:"#7ECBA1",type:"multi"},
+  {id:"distractions",emoji:"\uD83C\uDF1F",title:"Lieux s\u00fbrs",sub:"Endroits ou activit\u00e9s qui me sortent de ma t\u00eate",tip:"Lieux o\u00f9 tu te sens en s\u00e9curit\u00e9, activit\u00e9s qui t\u2019absorbent.",ph:"Ex: aller dans un caf\u00e9, regarder une s\u00e9rie\u2026",color:"#B8A9E8",type:"multi"},
+  {id:"reasons",emoji:"\uD83D\uDC9B",title:"Mes raisons de vivre",sub:"Ce qui compte pour moi et donne du sens \u00e0 ma vie",tip:"Personnes, animaux, projets, valeurs, r\u00eaves\u2026",ph:"Ex: mon chat, ma meilleure amie, le voyage que je veux faire\u2026",color:"#F5D76E",type:"multi"},
+  {id:"contacts",emoji:"\uD83E\uDD1D",title:"Personnes de confiance",sub:"Qui je peux appeler quand \u00e7a va tr\u00e8s mal",tip:"Des personnes \u00e0 qui tu peux parler de ta d\u00e9tresse.",ph:"Ex: Marie - 06 12 34 56 78",color:"#85B4E8",type:"multi"},
+  {id:"crisis_lines",emoji:"\uD83C\uDD98",title:"Ressources professionnelles",sub:"Num\u00e9ros et services disponibles en cas de crise",tip:"Ces lignes sont l\u00e0 24h/24. Les appeler n\u2019est pas un aveu de faiblesse.",color:"#C77DFF",type:"pro",
+    preset:[{name:"Prevention suicide (gratuit, 24h/24)",value:"3114"},{name:"SAMU",value:"15"},{name:"Mon(ma) psychologue",value:""},{name:"Mon(ma) psychiatre",value:""}]},
+  {id:"safety",emoji:"\uD83D\uDD12",title:"S\u00e9curiser mon environnement",sub:"R\u00e9duire l\u2019acc\u00e8s aux moyens de se faire du mal",tip:"Mettre de la distance laisse du temps pour que la crise passe.",ph:"Ex: confier mes m\u00e9dicaments, ne pas rester seul(e)\u2026",color:"#FF8FAB",type:"multi"}
+];
+
+var SK="sp_v4", cur=0, data={}, userName="", photoURLs={};
+try{data=JSON.parse(localStorage.getItem(SK))||{};}catch(e){}
+try{userName=localStorage.getItem(SK+"_name")||"";}catch(e){}
+STEPS.forEach(function(s){
+  if(s.type==="multi"&&!data[s.id])data[s.id]=[""];
+  if(s.type==="pro"&&!data[s.id])data[s.id]=s.preset.map(function(p){return{name:p.name,value:p.value};});
+});
+if(!data.music)data.music={};
+
+function save(){try{localStorage.setItem(SK,JSON.stringify(data));}catch(e){}}
+
+function showS(id){
+  var all=document.querySelectorAll(".screen,.cscreen");
+  for(var i=0;i<all.length;i++)all[i].classList.remove("on");
+  document.getElementById(id).classList.add("on");
+  window.scrollTo(0,0);
+}
+
+function goHome(){
+  if(userName){document.getElementById("home-title").textContent="Bonjour, "+userName+" \uD83D\uDC4B";showS("sc-home");}
+  else showS("sc-welcome");
+}
+
+if(userName){
+  document.getElementById("home-title").textContent="Bonjour, "+userName+" \uD83D\uDC4B";
+  showS("sc-home");
+} else {
+  document.getElementById("name-inp").addEventListener("keydown",function(e){if(e.key==="Enter")startApp();});
+}
+
+function startApp(){
+  var n=document.getElementById("name-inp").value.trim();
+  if(!n){document.getElementById("name-inp").focus();return;}
+  userName=n;
+  try{localStorage.setItem(SK+"_name",userName);}catch(e){}
+  showS("sc-main");render();
+}
+
+function render(){
+  var done=cur>=STEPS.length;
+  document.getElementById("content").style.display=done?"none":"block";
+  var cmp=document.getElementById("complete");
+  if(done){cmp.classList.add("on");document.getElementById("cmp-name").textContent=userName;return;}
+  cmp.classList.remove("on");
+  var s=STEPS[cur],c=s.color;
+  document.getElementById("step-title").textContent=s.emoji+" "+s.title;
+  document.getElementById("step-sub").textContent=s.sub;
+  document.getElementById("step-tip").textContent=s.tip;
+  var pct=((cur+1)/STEPS.length*100).toFixed(1);
+  document.getElementById("prog-bar").style.cssText="width:"+pct+"%;background:linear-gradient(90deg,"+c+","+c+"99)";
+  document.getElementById("prog-lbl").textContent="Etape "+(cur+1)+" / "+STEPS.length;
+  var pw=document.getElementById("pills");pw.innerHTML="";
+  STEPS.forEach(function(st,i){
+    var b=document.createElement("button");b.className="pill"+(i===cur?" active":"");
+    if(i===cur){b.style.background=st.color+"22";b.style.borderColor=st.color;b.style.color=st.color;}
+    b.textContent=st.emoji+" "+st.title.split(" ").slice(0,2).join(" ");
+    b.onclick=(function(idx){return function(){cur=idx;render();};})(i);
+    pw.appendChild(b);
+  });
+  setTimeout(function(){var a=pw.children[cur];if(a)a.scrollIntoView({behavior:"smooth",block:"nearest",inline:"center"});},50);
+  var inp=document.getElementById("step-inputs");inp.innerHTML="";
+  if(s.type==="multi")rMulti(inp,s,c);else rPro(inp,s,c);
+  rMedia(inp,s);
+  var prev=document.getElementById("btn-prev"),next=document.getElementById("btn-next");
+  prev.style.display=cur===0?"none":"block";
+  next.textContent=cur<STEPS.length-1?"Etape suivante \u2192":"Terminer mon plan \u2713";
+  next.style.background="linear-gradient(135deg,"+c+"CC,"+c+"88)";
+}
+
+function rMulti(container,s,c){
+  var items=data[s.id];
+  function rb(){container.innerHTML="";rMulti(container,s,c);rMedia(container,s);}
+  items.forEach(function(v,i){
+    var row=document.createElement("div");row.className="input-row";
+    var inp=document.createElement("input");inp.type="text";inp.value=v;inp.placeholder=s.ph;
+    inp.style.borderColor=c+"44";
+    inp.onfocus=function(){inp.style.borderColor=c;};
+    inp.onblur=function(){inp.style.borderColor=c+"44";};
+    inp.oninput=(function(idx){return function(){data[s.id][idx]=inp.value;save();};})(i);
+    row.appendChild(inp);
+    if(items.length>1){
+      var rm=document.createElement("button");rm.className="rm-btn";rm.textContent="\u00d7";
+      rm.onclick=(function(idx){return function(){data[s.id].splice(idx,1);if(!data[s.id].length)data[s.id]=[""];save();rb();};})(i);
+      row.appendChild(rm);
+    }
+    container.appendChild(row);
+  });
+  var add=document.createElement("button");add.className="add-btn";
+  add.style.borderColor=c+"55";add.style.color=c;add.textContent="+ Ajouter";
+  add.onclick=function(){data[s.id].push("");save();rb();};
+  container.appendChild(add);
+}
+
+function rPro(container,s,c){
+  data[s.id].forEach(function(item,i){
+    var row=document.createElement("div");row.className="pro-row";
+    var n=document.createElement("input");n.type="text";n.className="pro-name";n.value=item.name;n.placeholder="Nom du service";
+    n.style.borderColor=c+"44";n.onfocus=function(){n.style.borderColor=c;};n.onblur=function(){n.style.borderColor=c+"44";};
+    n.oninput=(function(idx){return function(){data[s.id][idx].name=n.value;save();};})(i);
+    var v=document.createElement("input");v.type="text";v.className="pro-val";v.value=item.value;v.placeholder="Numero";
+    v.style.borderColor=c+"44";v.onfocus=function(){v.style.borderColor=c;};v.onblur=function(){v.style.borderColor=c+"44";};
+    v.oninput=(function(idx){return function(){data[s.id][idx].value=v.value;save();};})(i);
+    row.appendChild(n);row.appendChild(v);container.appendChild(row);
+  });
+}
+
+function rMedia(container,s){
+  var row=document.createElement("div");row.className="media-row";
+  var pcol=document.createElement("div");pcol.className="media-col";
+  var plbl=document.createElement("div");plbl.className="media-lbl";plbl.textContent="Photo";
+  var pbox=document.createElement("div");pbox.className="media-box";
+  var pfile=document.createElement("input");pfile.type="file";pfile.accept="image/*";pfile.style.display="none";
+  if(photoURLs[s.id]){
+    var img=document.createElement("img");img.className="photo-img";img.src=photoURLs[s.id];
+    pbox.appendChild(img);
+  } else {
+    var sp=document.createElement("span");sp.innerHTML="\uD83D\uDCF7<br>Appuyer pour choisir";pbox.appendChild(sp);
+  }
+  pbox.onclick=function(){pfile.click();};
+  pfile.onchange=function(e){
+    var f=e.target.files[0];if(!f)return;
+    photoURLs[s.id]=URL.createObjectURL(f);
+    var img2=document.createElement("img");img2.className="photo-img";img2.src=photoURLs[s.id];
+    pbox.innerHTML="";pbox.appendChild(img2);
+  };
+  pcol.appendChild(plbl);pcol.appendChild(pbox);pcol.appendChild(pfile);
+  var mcol=document.createElement("div");mcol.className="media-col";
+  var mlbl=document.createElement("div");mlbl.className="media-lbl";mlbl.textContent="Musique";
+  var mval=data.music[s.id]||{title:"",url:""};
+  if(typeof mval==="string")mval={title:mval,url:""};
+  var minp=document.createElement("input");minp.type="text";minp.className="music-inp";minp.style.marginBottom="6px";
+  minp.placeholder="Titre de la chanson\u2026";minp.value=mval.title||"";
+  minp.oninput=function(){if(!data.music[s.id]||typeof data.music[s.id]==="string")data.music[s.id]={title:"",url:""};data.music[s.id].title=minp.value;save();};
+  var murlinp=document.createElement("input");murlinp.type="text";murlinp.className="music-inp";
+  murlinp.placeholder="Lien Spotify / YouTube\u2026";murlinp.value=mval.url||"";
+  murlinp.oninput=function(){if(!data.music[s.id]||typeof data.music[s.id]==="string")data.music[s.id]={title:"",url:""};data.music[s.id].url=murlinp.value;save();};
+  mcol.appendChild(mlbl);mcol.appendChild(minp);mcol.appendChild(murlinp);
+  row.appendChild(pcol);row.appendChild(mcol);container.appendChild(row);
+}
+
+function nextStep(){cur++;render();window.scrollTo(0,0);}
+function prevStep(){if(cur>0){cur--;render();window.scrollTo(0,0);}}
+
+function buildCrisis(){
+  var body=document.getElementById("cv-body");body.innerHTML="";
+  document.getElementById("cv-title").textContent="Tu traverses quelque chose de difficile"+(userName?", "+userName:"");
+  var secs=[
+    {key:"coping_self",title:"1. Essaie d\u2019abord seul(e)",emoji:"\uD83C\uDF3F",color:"#7ECBA1",type:"multi"},
+    {key:"distractions",title:"2. Change d\u2019environnement",emoji:"\uD83C\uDF1F",color:"#B8A9E8",type:"multi"},
+    {key:"reasons",title:"3. Tes raisons de vivre",emoji:"\uD83D\uDC9B",color:"#F5D76E",type:"multi"},
+    {key:"contacts",title:"4. Appelle quelqu\u2019un",emoji:"\uD83E\uDD1D",color:"#85B4E8",type:"multi"},
+    {key:"crisis_lines",title:"5. Aide professionnelle",emoji:"\uD83C\uDD98",color:"#C77DFF",type:"pro"}
+  ];
+  secs.forEach(function(sec){
+    var items=data[sec.key]||[];
+    var has=sec.type==="pro"||items.some(function(i){return typeof i==="string"?i.trim():(i.name||i.value);});
+    if(!has)return;
+    var div=document.createElement("div");div.className="cv-sec";
+    var h=document.createElement("div");h.className="cv-sec-h";h.style.color=sec.color;
+    h.innerHTML="<span>"+sec.emoji+"</span><span>"+sec.title+"</span>";div.appendChild(h);
+    if(sec.type==="multi"){
+      items.filter(function(t){return t.trim();}).forEach(function(txt){
+        var el=document.createElement("div");el.className="cv-item";el.style.background=sec.color+"18";el.textContent=txt;div.appendChild(el);
+      });
+      // Ajoute la musique associée à cette étape si elle existe
+      var mval=data.music[sec.key];
+      if(mval){
+        if(typeof mval==="string"&&mval.trim()){
+          var mel=document.createElement("div");mel.className="cv-item";mel.style.background=sec.color+"18";mel.textContent="\uD83C\uDFB5 "+mval;div.appendChild(mel);
+        } else if(mval.title||mval.url){
+          if(mval.url){
+            var url=mval.url.trim();
+            if(!/^https?:\/\//i.test(url))url="https://"+url;
+            var ma=document.createElement("a");
+            ma.href=url;
+            ma.textContent="\uD83C\uDFB5 "+(mval.title||"Ecouter ma musique")+" \u2192";
+            ma.style.cssText="display:block;padding:10px 14px;border-radius:10px;background:"+sec.color+"18;color:"+sec.color+";font-weight:600;text-decoration:none;font-size:14px;margin-bottom:6px";
+            div.appendChild(ma);
+          } else {
+            var mel2=document.createElement("div");mel2.className="cv-item";mel2.style.background=sec.color+"18";
+            mel2.textContent="\uD83C\uDFB5 "+mval.title;
+            div.appendChild(mel2);
+          }
+        }
+      }
+    } else {
+      var pi=data[sec.key]||STEPS.find(function(s){return s.id===sec.key;}).preset.map(function(p){return{name:p.name,value:p.value};});
+      pi.forEach(function(item){
+        if(!item.name&&!item.value)return;
+        var r=document.createElement("div");r.className="cv-pro";r.style.background=sec.color+"15";
+        var nm=document.createElement("span");nm.textContent=item.name||"";r.appendChild(nm);
+        if(item.value){var a=document.createElement("a");a.href="tel:"+item.value.replace(/\s/g,"");a.style.color=sec.color;a.textContent=item.value;r.appendChild(a);}
+        div.appendChild(r);
+      });
+      var h3=(data[sec.key]||[]).some(function(i){return i.value&&i.value.includes("3114");});
+      if(!h3){
+        var r2=document.createElement("div");r2.className="cv-pro";r2.style.background="#FF8FAB15";
+        var n2=document.createElement("span");n2.textContent="Prevention suicide";r2.appendChild(n2);
+        var a2=document.createElement("a");a2.href="tel:3114";a2.style.color="#FF8FAB";a2.textContent="3114";r2.appendChild(a2);
+        div.appendChild(r2);
+      }
+    }
+    body.appendChild(div);
+  });
+}
+</script>
+</body>
+</html>
